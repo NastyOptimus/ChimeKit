@@ -1,0 +1,37 @@
+name: ChimeKit
+options:
+  bundleIdPrefix: com.jerry
+  deploymentTarget:
+    iOS: 17.0
+  developmentLanguage: en
+settings:
+  base:
+    SWIFT_VERSION: 5.0
+
+targets:
+  ChimeKit:
+    type: application
+    platform: iOS
+    sources:
+      - path: ios
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.jerry.chimekit
+        INFOPLIST_KEY_CFBundleDisplayName: ChimeKit
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIUserInterfaceStyle: Automatic
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
+        CURRENT_PROJECT_VERSION: 1
+        MARKETING_VERSION: 0.1.0
+    scheme:
+      testTargets: []
+    info:
+      path: ios/Info.plist
+      properties:
+        CFBundleName: ChimeKit
+        CFBundleDisplayName: ChimeKit
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+

@@ -1,0 +1,322 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0D7827E523AD0938939B5017 /* FilenameValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4FF0F3043718ED6701E17DE /* FilenameValidator.swift */; };
+		16BA0CD86660839C13539CD6 /* EditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D1F0B8D7992D6C02AB001BE /* EditorView.swift */; };
+		20F95080A3731749214CBAEA /* ChimeKitApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C7DE54CACD07323B6524D6A /* ChimeKitApp.swift */; };
+		21A74D7FD52591AE726025CC /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0E9489DC91799209C79C3AA /* RootView.swift */; };
+		299D4A707FA4361F477AE0E2 /* TeslaGuideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44124BDC037B846A60EC72A5 /* TeslaGuideView.swift */; };
+		3A3C71F50D9DD7FBD0D82D18 /* PrimaryButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD89E89E31F7AF12253B976C /* PrimaryButton.swift */; };
+		65F90A89AF20F43060EEB877 /* ImporterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53D795BB32BAC2AD95237FF4 /* ImporterView.swift */; };
+		B6E9A4392F467FC40430DC77 /* ChimeKitModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 808FB1D90C670B5B2AC8FBA7 /* ChimeKitModel.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0D1F0B8D7992D6C02AB001BE /* EditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorView.swift; sourceTree = "<group>"; };
+		44124BDC037B846A60EC72A5 /* TeslaGuideView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeslaGuideView.swift; sourceTree = "<group>"; };
+		53D795BB32BAC2AD95237FF4 /* ImporterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImporterView.swift; sourceTree = "<group>"; };
+		6C7DE54CACD07323B6524D6A /* ChimeKitApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChimeKitApp.swift; sourceTree = "<group>"; };
+		808FB1D90C670B5B2AC8FBA7 /* ChimeKitModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChimeKitModel.swift; sourceTree = "<group>"; };
+		BD89E89E31F7AF12253B976C /* PrimaryButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrimaryButton.swift; sourceTree = "<group>"; };
+		D4FF0F3043718ED6701E17DE /* FilenameValidator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilenameValidator.swift; sourceTree = "<group>"; };
+		DDCE5E7F66C138B679A3B0D5 /* ChimeKit.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ChimeKit.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		DF5D5C4437743E5347ABF41C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		F0E9489DC91799209C79C3AA /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		2807D7526741849655DB67BC /* ios */ = {
+			isa = PBXGroup;
+			children = (
+				6C7DE54CACD07323B6524D6A /* ChimeKitApp.swift */,
+				808FB1D90C670B5B2AC8FBA7 /* ChimeKitModel.swift */,
+				0D1F0B8D7992D6C02AB001BE /* EditorView.swift */,
+				D4FF0F3043718ED6701E17DE /* FilenameValidator.swift */,
+				53D795BB32BAC2AD95237FF4 /* ImporterView.swift */,
+				DF5D5C4437743E5347ABF41C /* Info.plist */,
+				BD89E89E31F7AF12253B976C /* PrimaryButton.swift */,
+				F0E9489DC91799209C79C3AA /* RootView.swift */,
+				44124BDC037B846A60EC72A5 /* TeslaGuideView.swift */,
+			);
+			path = ios;
+			sourceTree = "<group>";
+		};
+		511CDC1F5A57910871E35C6F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				DDCE5E7F66C138B679A3B0D5 /* ChimeKit.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		FEB14377696EE504CE46CB11 = {
+			isa = PBXGroup;
+			children = (
+				2807D7526741849655DB67BC /* ios */,
+				511CDC1F5A57910871E35C6F /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		D156122976FA8E9548A10377 /* ChimeKit */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C3635806DFD44F35555A04B1 /* Build configuration list for PBXNativeTarget "ChimeKit" */;
+			buildPhases = (
+				05BEA2A6A41BBA1C58BD1DDC /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ChimeKit;
+			packageProductDependencies = (
+			);
+			productName = ChimeKit;
+			productReference = DDCE5E7F66C138B679A3B0D5 /* ChimeKit.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		54207FE0D153A59BC99E566F /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+			};
+			buildConfigurationList = 8FA320C9AF02EC89C6ED1BA3 /* Build configuration list for PBXProject "ChimeKit" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = FEB14377696EE504CE46CB11;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D156122976FA8E9548A10377 /* ChimeKit */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		05BEA2A6A41BBA1C58BD1DDC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				20F95080A3731749214CBAEA /* ChimeKitApp.swift in Sources */,
+				B6E9A4392F467FC40430DC77 /* ChimeKitModel.swift in Sources */,
+				16BA0CD86660839C13539CD6 /* EditorView.swift in Sources */,
+				0D7827E523AD0938939B5017 /* FilenameValidator.swift in Sources */,
+				65F90A89AF20F43060EEB877 /* ImporterView.swift in Sources */,
+				3A3C71F50D9DD7FBD0D82D18 /* PrimaryButton.swift in Sources */,
+				21A74D7FD52591AE726025CC /* RootView.swift in Sources */,
+				299D4A707FA4361F477AE0E2 /* TeslaGuideView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		3320CD3BC5E4E80FFBB41CB2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		4134DCFA5E63C644BA4E7C78 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = ios/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = ChimeKit;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Automatic;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jerry.chimekit;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		8F7298F85BEF340D50D36DDF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = ios/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = ChimeKit;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Automatic;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jerry.chimekit;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		ADF1D94BE54A6C6AFCE9B101 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		8FA320C9AF02EC89C6ED1BA3 /* Build configuration list for PBXProject "ChimeKit" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3320CD3BC5E4E80FFBB41CB2 /* Debug */,
+				ADF1D94BE54A6C6AFCE9B101 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C3635806DFD44F35555A04B1 /* Build configuration list for PBXNativeTarget "ChimeKit" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4134DCFA5E63C644BA4E7C78 /* Debug */,
+				8F7298F85BEF340D50D36DDF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 54207FE0D153A59BC99E566F /* Project object */;
+}
