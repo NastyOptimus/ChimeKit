@@ -10,11 +10,13 @@ final class ChimeKitModel: ObservableObject {
     
     @Published var mode: ChimeMode = .lock
     @Published var loudness: LoudnessPreset = .loud
+    @Published var enableNormalization: Bool = true
     
     @Published var trimStart: Double = 0
     @Published var trimEnd: Double = 1
     
     @Published var filename: String = "my_lock_sound"
+    @Published var filenameValidation: FilenameValidator.Result = .ok
     
     @Published var isLoadingWaveform = false
     @Published var error: Error?
@@ -29,7 +31,7 @@ final class ChimeKitModel: ObservableObject {
     var isReadyToExport: Bool {
         audioURL != nil && 
         !filename.isEmpty &&
-        filename.isValidTeslaFilename &&
+        filenameValidation.isOk &&
         trimmedDuration > 0
     }
     
@@ -43,6 +45,7 @@ final class ChimeKitModel: ObservableObject {
         
         // Sanitize filename
         filename = filename.sanitizedForTesla
+        filenameValidation = FilenameValidator.validate(filename)
         
         do {
             let info = try await AudioEngine.shared.loadAudio(url: url)
@@ -68,16 +71,24 @@ final class ChimeKitModel: ObservableObject {
         }
     }
     
-    // MARK: - Filename
+    // MARK: - Filename Validation
+    
+    func validateFilename() {
+        filenameValidation = FilenameValidator.validate(filename)
+    }
     
     func autoFixFilename() {
         filename = filename.sanitizedForTesla
+        validateFilename()
     }
     
     // MARK: - Playback
     
     func playTrimmedPreview(using player: AudioPlayerManager) {
-        player.playTrimmedSection(start: trimStart, end: trimEnd, duration: audioDuration)
+        guard let url = audioURL else { return }
+        let startTime = trimStart * audioDuration
+        let endTime = trimEnd * audioDuration
+        player.play(url: url, startTime: startTime, endTime: endTime)
     }
     
     // MARK: - Snap to Zero Crossings
@@ -113,6 +124,12 @@ final class ChimeKitModel: ObservableObject {
             throw AudioExportError.invalidAsset
         }
         
+        // Validate filename one more time
+        validateFilename()
+        guard filenameValidation.isOk else {
+            throw AudioExportError.fileWriteFailed
+        }
+        
         // Create temporary output URL
         let tempDir = FileManager.default.temporaryDirectory
         let outputURL = tempDir.appendingPathComponent(filename).appendingPathExtension("m4a")
@@ -126,7 +143,8 @@ final class ChimeKitModel: ObservableObject {
             trimStart: trimStart * audioDuration,
             trimEnd: trimEnd * audioDuration,
             fadeInMs: 20,
-            fadeOutMs: 20
+            fadeOutMs: 20,
+            enableNormalization: enableNormalization
         )
         
         try await AudioEngine.shared.export(
@@ -153,7 +171,7 @@ final class ChimeKitModel: ObservableObject {
             applicationActivities: nil
         )
         
-        // Exclude some activities
+        // Only show relevant activities
         activityVC.excludedActivityTypes = [
             .postToFacebook,
             .postToTwitter,
@@ -166,9 +184,15 @@ final class ChimeKitModel: ObservableObject {
             .addToReadingList,
             .postToFlickr,
             .postToVimeo,
-            .postToTencentWeibo,
-            .airDrop
+            .postToTencentWeibo
         ]
+        
+        // Present from a popover on iPad
+        if let popover = activityVC.popoverPresentationController {
+            popover.sourceView = rootViewController.view
+            popover.sourceRect = CGRect(x: rootViewController.view.bounds.midX, y: rootViewController.view.bounds.midY, width: 0, height: 0)
+            popover.permittedArrowDirections = []
+        }
         
         rootViewController.present(activityVC, animated: true)
     }
@@ -199,11 +223,55 @@ enum ChimeMode: String, CaseIterable, Identifiable {
 
 // MARK: - Filename Validation
 
+enum FilenameValidator {
+    enum Result {
+        case ok
+        case empty
+        case invalidCharacters
+        case tooLong
+        
+        var isOk: Bool {
+            if case .ok = self { return true }
+            return false
+        }
+        
+        var message: String {
+            switch self {
+            case .ok:
+                return "Ready to export"
+            case .empty:
+                return "Filename cannot be empty"
+            case .invalidCharacters:
+                return "Only a-z, 0-9, hyphens, underscores, and periods allowed"
+            case .tooLong:
+                return "Filename too long (max 48 characters)"
+            }
+        }
+    }
+    
+    static func validate(_ filename: String) -> Result {
+        if filename.isEmpty {
+            return .empty
+        }
+        
+        if filename.count > 48 {
+            return .tooLong
+        }
+        
+        let allowed = CharacterSet(charactersIn: "abcdefghijklmnopqrstuvwxyz0123456789._-")
+        if filename.rangeOfCharacter(from: allowed.inverted) != nil {
+            return .invalidCharacters
+        }
+        
+        return .ok
+    }
+}
+
+// MARK: - String Extensions
+
 extension String {
     var isValidTeslaFilename: Bool {
-        // Allowed: a-z, 0-9, ., -, _
-        let allowed = CharacterSet(charactersIn: "abcdefghijklmnopqrstuvwxyz0123456789._-")
-        return self.rangeOfCharacter(from: allowed.inverted) == nil && !self.isEmpty
+        FilenameValidator.validate(self).isOk
     }
     
     var sanitizedForTesla: String {
@@ -212,5 +280,7 @@ extension String {
             .replacingOccurrences(of: " ", with: "_")
             .components(separatedBy: allowed.inverted)
             .joined()
+            .prefix(48)
+            .description
     }
 }
