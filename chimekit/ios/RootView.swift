@@ -6,6 +6,8 @@ struct RootView: View {
     
     @State private var showingImporter = false
     @State private var showingUSBWizard = false
+    @State private var showingPresetSelector = false
+    @State private var showingQRShare = false
     @State private var isExporting = false
     @State private var showSuccess = false
     
@@ -25,7 +27,10 @@ struct RootView: View {
                     ScrollView {
                         VStack(spacing: SpaceXTheme.spacingLG) {
                             if model.audioURL == nil {
-                                WelcomeView(onImport: { showingImporter = true })
+                                WelcomeView(
+                                    onImport: { showingImporter = true },
+                                    onPreset: { showingPresetSelector = true }
+                                )
                             } else {
                                 EditorView(model: model, player: player)
                             }
@@ -38,6 +43,7 @@ struct RootView: View {
                         ActionBar(
                             model: model,
                             isExporting: $isExporting,
+                            showingQRShare: $showingQRShare,
                             onExport: { showingUSBWizard = true },
                             onReimport: { 
                                 player.stop()
@@ -77,6 +83,14 @@ struct RootView: View {
             .sheet(isPresented: $showingUSBWizard) {
                 USBWizardFlow(isPresented: $showingUSBWizard, model: model, player: player)
             }
+            .sheet(isPresented: $showingPresetSelector) {
+                PresetSelectorView(model: model, isPresented: $showingPresetSelector)
+            }
+            .sheet(isPresented: $showingQRShare) {
+                if let url = model.audioURL {
+                    QRShareSheet(audioURL: url, filename: model.filename, isPresented: $showingQRShare)
+                }
+            }
             .overlay {
                 if showSuccess {
                     SuccessOverlay()
@@ -112,6 +126,7 @@ struct RootView: View {
 
 struct WelcomeView: View {
     let onImport: () -> Void
+    let onPreset: () -> Void
     
     var body: some View {
         VStack(spacing: SpaceXTheme.spacingXL) {
@@ -141,6 +156,12 @@ struct WelcomeView: View {
                     title: "Import Audio",
                     icon: "waveform",
                     action: onImport
+                )
+                
+                SpaceXSecondaryButton(
+                    title: "Choose Starter Sound",
+                    icon: "wand.and.stars",
+                    action: onPreset
                 )
                 
                 Text("Supports MP3, WAV, M4A, AAC")
@@ -343,10 +364,10 @@ struct WaveformSection: View {
             
             // Waveform
             if !model.waveformData.isEmpty {
-                WaveformTrimView(
+                ZoomableWaveformView(
                     amplitudes: model.waveformData,
-                    trimStart: model.trimStart,
-                    trimEnd: model.trimEnd,
+                    trimStart: $model.trimStart,
+                    trimEnd: $model.trimEnd,
                     playheadPosition: player.duration > 0 ? player.currentTime / player.duration : 0,
                     onTrimChanged: { start, end in
                         model.trimStart = start
@@ -358,6 +379,16 @@ struct WaveformSection: View {
                 )
                 .frame(height: 140)
                 .spacexCard()
+                
+                // Snap to zero crossing button
+                Button("✨ Snap Trim (Remove Clicks)") {
+                    Task {
+                        await model.snapToZeroCrossings()
+                    }
+                }
+                .font(.system(size: 12, weight: .medium))
+                .foregroundColor(SpaceXTheme.accent)
+                .frame(maxWidth: .infinity, alignment: .trailing)
             }
             
             // Transport controls
@@ -462,6 +493,7 @@ struct FilenameEditor: View {
 struct ActionBar: View {
     @ObservedObject var model: ChimeKitModel
     @Binding var isExporting: Bool
+    @Binding var showingQRShare: Bool
     let onExport: () -> Void
     let onReimport: () -> Void
     
@@ -473,6 +505,15 @@ struct ActionBar: View {
                     .frame(width: 50, height: 50)
                     .background(SpaceXTheme.surfaceElevated)
                     .foregroundColor(SpaceXTheme.textSecondary)
+                    .cornerRadius(12)
+            }
+            
+            Button(action: { showingQRShare = true }) {
+                Image(systemName: "qrcode")
+                    .font(.system(size: 18))
+                    .frame(width: 50, height: 50)
+                    .background(SpaceXTheme.surfaceElevated)
+                    .foregroundColor(SpaceXTheme.accent)
                     .cornerRadius(12)
             }
             

@@ -80,6 +80,32 @@ final class ChimeKitModel: ObservableObject {
         player.playTrimmedSection(start: trimStart, end: trimEnd, duration: audioDuration)
     }
     
+    // MARK: - Snap to Zero Crossings
+    
+    func snapToZeroCrossings() async {
+        guard let url = audioURL else { return }
+        
+        let startTime = trimStart * audioDuration
+        let endTime = trimEnd * audioDuration
+        
+        do {
+            let snapped = try await ZeroCrossingDetector.snapTrimPoints(
+                in: url,
+                startTime: startTime,
+                endTime: endTime
+            )
+            
+            await MainActor.run {
+                withAnimation(.spring()) {
+                    trimStart = snapped.start / audioDuration
+                    trimEnd = snapped.end / audioDuration
+                }
+            }
+        } catch {
+            // Silently fail - zero crossing is optional optimization
+        }
+    }
+    
     // MARK: - Export
     
     func export() async throws {
