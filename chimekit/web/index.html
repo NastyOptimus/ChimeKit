@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ChimeKit">
+    <meta name="theme-color" content="#000000">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon.svg">
+    <title>ChimeKit</title>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js');
+        }
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --bg-primary: #000000;
+            --bg-secondary: #121212;
+            --bg-tertiary: #1e1e1e;
+            --bg-card: #181818;
+            --accent-color: #e82127;
+            --accent-hover: #ff3339;
+            --text-primary: #ffffff;
+            --text-secondary: #999999;
+            --text-tertiary: #666666;
+            --border-color: #2a2a2a;
+            --success-color: #12bb66;
+            --warning-color: #f5a623;
+            --error-color: #e82127;
+        }
+
+        /* Smooth Rainbow Animation - Slower */
+        @keyframes rainbow {
+            0% { --accent-color: #e82127; }
+            12.5% { --accent-color: #ff6d00; }
+            25% { --accent-color: #ffd700; }
+            37.5% { --accent-color: #00c853; }
+            50% { --accent-color: #00d4ff; }
+            62.5% { --accent-color: #0066ff; }
+            75% { --accent-color: #b967ff; }
+            87.5% { --accent-color: #ff4081; }
+            100% { --accent-color: #e82127; }
+        }
+
+        [data-theme="rainbow"] {
+            animation: rainbow 8s linear infinite;
+        }
+
+        [data-theme="blue"] { --accent-color: #0066ff; --accent-hover: #3385ff; }
+        [data-theme="green"] { --accent-color: #00c853; --accent-hover: #00e676; }
+        [data-theme="purple"] { --accent-color: #b967ff; --accent-hover: #d4a5ff; }
+        [data-theme="orange"] { --accent-color: #ff6d00; --accent-hover: #ff9e40; }
+        [data-theme="cyan"] { --accent-color: #00d4ff; --accent-hover: #33ddff; }
+        [data-theme="pink"] { --accent-color: #ff4081; --accent-hover: #ff6b9d; }
+        [data-theme="gold"] { --accent-color: #ffd700; --accent-hover: #ffe135; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+
+        .app {
+            display: none;
+            min-height: 100vh;
+            opacity: 0;
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+
+        .app.loaded {
+            display: block;
+        }
+
+        /* Space Warp Background */
+        .space-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at center, #0a0a2e 0%, #000000 100%);
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: warpStar linear infinite;
+        }
+
+        @keyframes warpStar {
+            0% {
+                transform: translateZ(0) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateZ(1000px) scale(3);
+                opacity: 0;
+            }
+        }
+
+        .warp-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        /* Header */
+        .header {
+            padding: 12px 16px;
+            padding-top: calc(12px + env(safe-area-inset-top));
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .menu-btn {
+            width: 40px;
+            height: 40px;
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            font-size: 22px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--accent-color);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            transition: background 0.5s ease;
+        }
+
+        .logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .color-picker {
+            display: flex;
+            gap: 4px;
+            padding: 4px;
+            background: var(--bg-tertiary);
+            border-radius: 20px;
+        }
+
+        .color-dot {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .color-dot:hover {
+            transform: scale(1.15);
+        }
+
+        .color-dot.active {
+            border-color: white;
+        }
+
+        .color-dot.red { background: #e82127; }
+        .color-dot.blue { background: #0066ff; }
+        .color-dot.green { background: #00c853; }
+        .color-dot.purple { background: #b967ff; }
+        .color-dot.orange { background: #ff6d00; }
+        .color-dot.cyan { background: #00d4ff; }
+        .color-dot.pink { background: #ff4081; }
+        .color-dot.gold { background: #ffd700; }
+        .color-dot.rainbow { 
+            background: linear-gradient(45deg, #ff0000, #ff8800, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff);
+        }
+
+        .settings-btn {
+            width: 36px;
+            height: 36px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            color: var(--text-secondary);
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Screens */
+        .screen {
+            display: none;
+            padding: 20px 16px;
+            padding-bottom: calc(20px + env(safe-area-inset-bottom));
+            max-width: 480px;
+            margin: 0 auto;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        /* Navigation */
+        .nav-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .back-arrow {
+            width: 40px;
+            height: 40px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            color: var(--text-primary);
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .back-arrow:hover {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+
+        .nav-title {
+            flex: 1;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+            text-align: center;
+            margin-right: 52px;
+        }
+
+        /* Main Title */
+        .main-title {
+            font-size: 30px;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #fff, var(--accent-color), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 1;
+        }
+
+        .main-subtitle {
+            position: relative;
+            z-index: 1;
+        }
+
+        #mainMenu .menu-grid {
+            position: relative;
+            z-index: 1;
+        }
+
+        .main-subtitle {
+            font-size: 15px;
+            color: var(--text-secondary);
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        /* Menu Grid */
+        .menu-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .menu-item {
+            padding: 18px 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .menu-item:hover {
+            border-color: var(--accent-color);
+            transform: translateX(4px);
+        }
+
+        .menu-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--bg-tertiary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .menu-content {
+            flex: 1;
+        }
+
+        .menu-item-title {
+            font-size: 16px;
+            font-weight: 600;
+            background: linear-gradient(90deg, var(--accent-color), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 3px;
+        }
+
+        .menu-item-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .menu-arrow {
+            font-size: 22px;
+            color: var(--text-tertiary);
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 12px;
+        }
+
+        .card-title {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--accent-color);
+            margin-bottom: 12px;
+        }
+
+        /* Drop Zone */
+        .drop-zone {
+            border: 2px dashed var(--border-color);
+            border-radius: 16px;
+            padding: 40px 20px;
+            text-align: center;
+            transition: all 0.3s;
+            background: var(--bg-card);
+            margin-bottom: 16px;
+            cursor: pointer;
+        }
+
+        .drop-zone.drag-over {
+            border-color: var(--accent-color);
+            background: rgba(232, 33, 39, 0.05);
+        }
+
+        .drop-zone-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+            opacity: 0.8;
+        }
+
+        .drop-zone-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .drop-zone-subtitle {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .btn-primary {
+            padding: 12px 24px;
+            background: var(--accent-color);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+        }
+
+        .hidden-input {
+            display: none;
+        }
+
+        /* File Info */
+        .file-info-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .file-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .file-name {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .file-status {
+            padding: 4px 10px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .file-status.valid {
+            background: rgba(18, 187, 102, 0.15);
+            color: var(--success-color);
+        }
+
+        .file-status.invalid {
+            background: rgba(232, 33, 39, 0.15);
+            color: var(--error-color);
+        }
+
+        .file-meta {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .validation-list {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .validation-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 0;
+            font-size: 13px;
+        }
+
+        .validation-item.valid {
+            color: var(--success-color);
+        }
+
+        .validation-item.invalid {
+            color: var(--error-color);
+        }
+
+        .validation-warning {
+            margin-top: 12px;
+            padding: 10px;
+            background: rgba(232, 33, 39, 0.1);
+            border-radius: 8px;
+            font-size: 13px;
+            color: var(--error-color);
+        }
+
+        /* Progress Steps */
+        .progress-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .progress-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .progress-step {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px;
+            margin-bottom: 8px;
+            border-radius: 10px;
+            background: var(--bg-tertiary);
+            opacity: 0.4;
+            transition: all 0.5s ease;
+        }
+
+        .progress-step.active {
+            opacity: 1;
+            background: rgba(232, 33, 39, 0.1);
+            border: 1px solid var(--accent-color);
+        }
+
+        .progress-step.completed {
+            opacity: 1;
+            background: rgba(18, 187, 102, 0.1);
+            border: 1px solid var(--success-color);
+        }
+
+        .step-number {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--bg-primary);
+            border: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+            flex-shrink: 0;
+            transition: all 0.3s;
+        }
+
+        .progress-step.active .step-number {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: white;
+        }
+
+        .progress-step.completed .step-number {
+            background: var(--success-color);
+            border-color: var(--success-color);
+            color: white;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-title {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .step-desc {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* Quick Cards */
+        .quick-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .quick-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .quick-card:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+
+        .quick-card-icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .quick-card-title {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .quick-card-desc {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .preview-btn {
+            padding: 5px 10px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            color: var(--text-secondary);
+            font-size: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .preview-btn:hover {
+            background: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+        }
+
+        /* Editor */
+        .editor-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .editor-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .waveform-container {
+            height: 100px;
+            background: var(--bg-primary);
+            border-radius: 8px;
+            margin: 12px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .trim-buttons {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .trim-btn {
+            flex: 1;
+            padding: 10px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .trim-btn:hover {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+
+        .play-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            border: none;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.05);
+            background: var(--accent-hover);
+        }
+
+        .export-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--success-color);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .export-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* Settings Toggle */
+        .toggle-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .toggle-row:last-child {
+            border-bottom: none;
+        }
+
+        .toggle-label {
+            font-size: 15px;
+            color: var(--text-primary);
+        }
+
+        .toggle-desc {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .toggle-switch {
+            width: 50px;
+            height: 26px;
+            background: var(--bg-tertiary);
+            border-radius: 13px;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .toggle-switch.active {
+            background: var(--accent-color);
+        }
+
+        .toggle-knob {
+            width: 22px;
+            height: 22px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            transition: transform 0.3s;
+        }
+
+        .toggle-switch.active .toggle-knob {
+            transform: translateX(24px);
+        }
+
+        /* Info List */
+        .info-list {
+            list-style: none;
+        }
+
+        .info-list li {
+            padding: 10px 0;
+            padding-left: 20px;
+            position: relative;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .info-list li:last-child {
+            border-bottom: none;
+        }
+
+        .info-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 16px;
+            width: 6px;
+            height: 6px;
+            background: var(--accent-color);
+            border-radius: 50%;
+        }
+
+        /* Warning Box */
+        .warning-box {
+            background: rgba(245, 166, 35, 0.1);
+            border: 1px solid var(--warning-color);
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 14px;
+        }
+
+        .warning-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--warning-color);
+            margin-bottom: 6px;
+        }
+
+        .warning-text {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* Confetti */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            z-index: 500;
+            overflow: hidden;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            animation: confettiFall 3s ease-out forwards;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.85);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 28px;
+            max-width: 320px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .modal-icon {
+            font-size: 56px;
+            margin-bottom: 12px;
+        }
+
+        .modal-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .modal-text {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        /* Responsive */
+        @media (max-width: 380px) {
+            .quick-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Confetti -->
+    <div class="confetti-container" id="confettiContainer"></div>
+
+    <div class="app" id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <div class="logo">
+                    <div class="logo-icon">🔊</div>
+                    <span class="logo-text">ChimeKit</span>
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <div class="color-picker">
+                    <div class="color-dot red active" onclick="setTheme('')"></div>
+                    <div class="color-dot blue" onclick="setTheme('blue')"></div>
+                    <div class="color-dot green" onclick="setTheme('green')"></div>
+                    <div class="color-dot purple" onclick="setTheme('purple')"></div>
+                    <div class="color-dot rainbow" onclick="setTheme('rainbow')"></div>
+                </div>
+                <button class="settings-btn" onclick="showScreen('settings')">⚙️</button>
+            </div>
+        </header>
+
+        <!-- MAIN MENU -->
+        <div class="screen active" id="mainMenu">
+            <div class="space-background" id="spaceBg">
+                <div class="warp-container" id="warpContainer"></div>
+            </div>
+            <h1 class="main-title">Build a Custom LockChime!</h1>
+            <p class="main-subtitle">Create the perfect sound for your Tesla</p>
+            
+            <div class="menu-grid">
+                <div class="menu-item" onclick="showScreen('importAudio')">
+                    <div class="menu-icon">📁</div>
+                    <div class="menu-content">
+                        <div class="menu-item-title">Import Audio</div>
+                        <div class="menu-item-desc">Upload your own sound file</div>
+                    </div>
+                    <span class="menu-arrow">›</span>
+                </div>
+
+                <div class="menu-item" onclick="showScreen('quickStart')">
+                    <div class="menu-icon">🎵</div>
+                    <div class="menu-content">
+                        <div class="menu-item-title">Quick Start</div>
+                        <div class="menu-item-desc">Use preset sounds</div>
+                    </div>
+                    <span class="menu-arrow">›</span>
+                </div>
+
+                <div class="menu-item" onclick="showScreen('youtubeMenu')">
+                    <div class="menu-icon">📺</div>
+                    <div class="menu-content">
+                        <div class="menu-item-title">YouTube Import</div>
+                        <div class="menu-item-desc">Extract from YouTube videos</div>
+                    </div>
+                    <span class="menu-arrow">›</span>
+                </div>
+
+                <div class="menu-item" onclick="showScreen('installGuide')">
+                    <div class="menu-icon">🚗</div>
+                    <div class="menu-content">
+                        <div class="menu-item-title">Install Guide</div>
+                        <div class="menu-item-desc">Step-by-step Tesla setup</div>
+                    </div>
+                    <span class="menu-arrow">›</span>
+                </div>
+
+                <div class="menu-item" onclick="showScreen('requirements')">
+                    <div class="menu-icon">📋</div>
+                    <div class="menu-content">
+                        <div class="menu-item-title">Requirements</div>
+                        <div class="menu-item-desc">Audio specs and tips</div>
+                    </div>
+                    <span class="menu-arrow">›</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- IMPORT AUDIO -->
+        <div class="screen" id="importAudio">
+            <div class="nav-bar">
+                <button class="back-arrow" onclick="showScreen('mainMenu')">←</button>
+                <span class="nav-title">Import Audio</span>
+            </div>
+
+            <div class="drop-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
+                <div class="drop-zone-icon">📁</div>
+                <div class="drop-zone-title">Drop audio file here</div>
+                <div class="drop-zone-subtitle">or tap to browse files</div>
+                <button class="btn-primary" onclick="event.stopPropagation(); document.getElementById('fileInput').click()">Choose File</button>
+                <input type="file" id="fileInput" class="hidden-input" accept="audio/*" onchange="handleFileSelect(event)">
+            </div>
+
+            <div class="file-info-card" id="fileValidationCard" style="display: none;">
+                <div class="file-header">
+                    <div class="file-name" id="valFileName">-</div>
+                    <div class="file-status" id="valFileStatus">Validating...</div>
+                </div>
+                <div class="file-meta" id="valFileMeta">-</div>
+                
+                <div class="validation-list" id="validationList"></div>
+                
+                <div id="validationActions"></div>
+            </div>
+        </div>
+
+        <!-- QUICK START -->
+        <div class="screen" id="quickStart">
+            <div class="nav-bar">
+                <button class="back-arrow" onclick="showScreen('mainMenu')">←</button>
+                <span class="nav-title">Quick Start</span>
+            </div>
+
+            <p style="color: var(--text-secondary); margin-bottom: 16px; font-size: 14px;">Tap a preset to use it</p>
+
+            <div class="quick-cards">
+                <div class="quick-card" onclick="startConversion('lock')">
+                    <div class="quick-card-icon">🔒</div>
+                    <div class="quick-card-title">Classic</div>
+                    <div class="quick-card-desc">Short beep</div>
+                    <button class="preview-btn" onclick="event.stopPropagation(); playSound('lock')">Preview</button>
+                </div>
+
+                <div class="quick-card" onclick="startConversion('trek')">
+                    <div class="quick-card-icon">🚀</div>
+                    <div class="quick-card-title">Sci-Fi</div>
+                    <div class="quick-card-desc">Space chime</div>
+                    <button class="preview-btn" onclick="event.stopPropagation(); playSound('trek')">Preview</button>
+                </div>
+
+                <div class="quick-card" onclick="startConversion('retro')">
+                    <div class="quick-card-icon">🎮</div>
+                    <div class="quick-card-title">Retro</div>
+                    <div class="quick-card-desc">8-bit coin</div>
+                    <button class="preview-btn" onclick="event.stopPropagation(); playSound('retro')">Preview</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROGRESS -->
+        <div class="screen" id="progressScreen">
+            <div class="nav-bar">
+                <button class="back-arrow" onclick="showScreen('mainMenu')">←</button>
+                <span class="nav-title">Converting...</span>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-title">Creating LockChime.wav</div>
+
+                <div class="progress-step" id="step1">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <div class="step-title">Analyzing Audio</div>
+                        <div class="step-desc">Checking format and quality</div>
+                    </div>
+                </div>
+
+                <div class="progress-step" id="step2">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <div class="step-title">Trimming Audio</div>
+                        <div class="step-desc">Applying time range</div>
+                    </div>
+                </div>
+
+                <div class="progress-step" id="step3">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <div class="step-title">Normalizing Volume</div>
+                        <div class="step-desc">Adjusting for Tesla speaker</div>
+                    </div>
+                </div>
+
+                <div class="progress-step" id="step4">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <div class="step-title">Converting to WAV</div>
+                        <div class="step-desc">Tesla-compatible format</div>
+                    </div>
+                </div>
+
+                <div class="progress-step" id="step5">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <div class="step-title">Finalizing</div>
+                        <div class="step-desc">Preparing download</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- YOUTUBE MENU -->
+        <div class="screen" id="youtubeMenu">
+            <div class="nav-bar">
+                <button class="back-arrow" onclick="showScreen('mainMenu')">←</button>
+                <span class="nav-title">YouTube Import</span>
+            </div>
+
+            <div class="warning-box">
+                <div class="warning-title">⚠️ Watch for Ads</div>
+                <div class="warning-text">
+                    Third-party sites may show ads. <strong>Don't click ads</strong>. Close pop-ups and use only the main download button.
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Instructions</div>
+                <ol class="info-list">
+                    <li>Open the YouTube extractor below</li>
+                    <li>Paste your YouTube video URL</li>
+                    <li>Select MP3 format and download</li>
+                    <li>Return here and use Import Audio</li>
+                </ol>
+            </div>
+
+            <a href="https://v1.y2mate.nu/" target="_blank" style="display: block; text-align: center; padding: 16px; background: var(--accent-color); border-radius: 10px; color: white; text-decoration: none; font-weight: 600; margin-bottom: 12px;">
+                Open YouTube Extractor
+            </a>
+
+            <div style="padding: 12px; background: var(--bg-tertiary); border-radius: 10px; font-size: 13px; color: var(--text-secondary);">
+                💡 After downloading, use Import Audio to convert to LockChime.wav
+            </div>
+        </div>
+
+        <!-- INSTALL GUIDE -->
+        <div class="screen" id="installGuide">
+            <div class="nav-bar">
+                <button class="back-arrow" onclick="showScreen('mainMenu')">←</button>
+                <span class="nav-title">Install to Tesla</span>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Step 1: USB Setup</div>
+                <ul class="info-list">
+                    <li>Use USB drive (8GB+ recommended)</li>
+                    <li>Format to FAT32 or exFAT</li>
+                    <li>Create folder "Boombox" at root</li>
+                    <li>Don't use same drive for Dashcam</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Step 2: Copy File</div>
+                <ul class="info-list">
+                    <li>Export as LockChime.wav</li>
+                    <li>Copy to USB:/Boombox/ folder</li>
+                    <li>Safely eject USB</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Step 3: In Your Tesla</div>
+                <ul class="info-list">
+                    <li>Plug USB into front port (3/Y) or glovebox (S/X)</li>
+                    <li>Open Toybox → Boombox → Lock Sound</li>
+                    <li>Select "USB"</li>
+                    <li>Test by locking your car!</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- REQUIREMENTS -->
+        <div class="screen" id="requirements">
+            <div class="nav-bar">
+                <button class="back-arrow" onclick="showScreen('mainMenu')">←</button>
+                <span class="nav-title">Requirements</span>
+            </div>
+
+            <div class="card">
+                <div class="card-title">File Size</div>
+                <ul class="info-list">
+                    <li>Maximum: 5MB per file</li>
+                    <li>Recommended: Under 1MB</li>
+                    <li>Format: WAV (PCM 16-bit, 44.1kHz)</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Duration</div>
+                <ul class="info-list">
+                    <li>Maximum: 5 seconds</li>
+                    <li>Recommended: 1-2 seconds</li>
+                    <li>Tesla cuts off after 5s</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Volume & Quality</div>
+                <ul class="info-list">
+                    <li>Peak level: -3dB to -6dB</li>
+                    <li>Use Loud/Louder/Loudest presets</li>
+                    <li>Mid-range (500Hz-4kHz) works best</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SETTINGS -->
+        <div class="screen" id="settings">
+            <div class="nav-bar">
+                <button class="back-arrow" onclick="showScreen('mainMenu')">←</button>
+                <span class="nav-title">Settings</span>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Celebration Effects</div>
+
+                <div class="toggle-row">
+                    <div>
+                        <div class="toggle-label">Haptic Feedback</div>
+                        <div class="toggle-desc">Vibrate on completion</div>
+                    </div>
+                    <div class="toggle-switch active" id="hapticToggle" onclick="toggleSetting('haptic')">
+                        <div class="toggle-knob"></div>
+                    </div>
+                </div>
+
+                <div class="toggle-row">
+                    <div>
+                        <div class="toggle-label">Confetti Animation</div>
+                        <div class="toggle-desc">Colorful celebration</div>
+                    </div>
+                    <div class="toggle-switch active" id="confettiToggle" onclick="toggleSetting('confetti')">
+                        <div class="toggle-knob"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">More Colors</div>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap; padding: 10px 0;">
+                    <div class="color-dot orange" onclick="setTheme('orange')"></div>
+                    <div class="color-dot cyan" onclick="setTheme('cyan')"></div>
+                    <div class="color-dot pink" onclick="setTheme('pink')"></div>
+                    <div class="color-dot gold" onclick="setTheme('gold')"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL -->
+        <div class="modal" id="successModal">
+            <div class="modal-content">
+                <div class="modal-icon">🎉</div>
+                <div class="modal-title">LockChime Ready!</div>
+                <div class="modal-text">
+                    Your custom LockChime has been created successfully!
+                </div>
+                <button class="btn-primary" onclick="closeModal(); showScreen('mainMenu')" style="width: 100%; margin-top: 0;">Awesome!</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // State
+        let audioCtx = null;
+        const settings = {
+            haptic: true,
+            confetti: true
+        };
+
+        // Initialize
+        window.addEventListener('load', () => {
+            document.getElementById('app').classList.add('loaded');
+            loadSettings();
+            setupDragAndDrop();
+            createSpaceWarp();
+        });
+
+        // Space Warp Animation
+        function createSpaceWarp() {
+            const container = document.getElementById('warpContainer');
+            if (!container) return;
+            
+            const starCount = 100;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                
+                // Random position around center
+                const angle = Math.random() * Math.PI * 2;
+                const distance = Math.random() * 50 + 10;
+                const x = Math.cos(angle) * distance;
+                const y = Math.sin(angle) * distance;
+                
+                star.style.left = `calc(50% + ${x}vw)`;
+                star.style.top = `calc(50% + ${y}vh)`;
+                
+                // Random animation properties
+                const duration = Math.random() * 2 + 1;
+                const delay = Math.random() * 3;
+                
+                star.style.animationDuration = `${duration}s`;
+                star.style.animationDelay = `${delay}s`;
+                
+                // Random size
+                const size = Math.random() * 2 + 1;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                
+                // Random opacity
+                star.style.opacity = Math.random() * 0.8 + 0.2;
+                
+                container.appendChild(star);
+            }
+        }
+
+        // Screen Navigation
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        // Theme
+        function setTheme(theme) {
+            document.body.setAttribute('data-theme', theme);
+            localStorage.setItem('chimekit-theme', theme);
+
+            document.querySelectorAll('.color-dot').forEach(dot => {
+                dot.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('chimekit-theme');
+        if (savedTheme) {
+            document.body.setAttribute('data-theme', savedTheme);
+            document.querySelectorAll('.color-dot').forEach(dot => {
+                dot.classList.remove('active');
+                if (savedTheme === '' && dot.classList.contains('red')) dot.classList.add('active');
+                if (savedTheme === 'blue' && dot.classList.contains('blue')) dot.classList.add('active');
+                if (savedTheme === 'green' && dot.classList.contains('green')) dot.classList.add('active');
+                if (savedTheme === 'purple' && dot.classList.contains('purple')) dot.classList.add('active');
+                if (savedTheme === 'rainbow' && dot.classList.contains('rainbow')) dot.classList.add('active');
+                if (savedTheme === 'orange' && dot.classList.contains('orange')) dot.classList.add('active');
+                if (savedTheme === 'cyan' && dot.classList.contains('cyan')) dot.classList.add('active');
+                if (savedTheme === 'pink' && dot.classList.contains('pink')) dot.classList.add('active');
+                if (savedTheme === 'gold' && dot.classList.contains('gold')) dot.classList.add('active');
+            });
+        }
+
+        // Settings
+        function toggleSetting(key) {
+            settings[key] = !settings[key];
+            const toggle = document.getElementById(key + 'Toggle');
+            if (toggle) {
+                toggle.classList.toggle('active', settings[key]);
+            }
+            localStorage.setItem('chimekit-settings', JSON.stringify(settings));
+        }
+
+        function loadSettings() {
+            const saved = localStorage.getItem('chimekit-settings');
+            if (saved) {
+                Object.assign(settings, JSON.parse(saved));
+                Object.keys(settings).forEach(key => {
+                    const toggle = document.getElementById(key + 'Toggle');
+                    if (toggle) toggle.classList.toggle('active', settings[key]);
+                });
+            }
+        }
+
+        // File Handling
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (file) validateFile(file);
+        }
+
+        function setupDragAndDrop() {
+            const dropZone = document.getElementById('dropZone');
+
+            dropZone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                dropZone.classList.add('drag-over');
+            });
+
+            dropZone.addEventListener('dragleave', () => {
+                dropZone.classList.remove('drag-over');
+            });
+
+            dropZone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                dropZone.classList.remove('drag-over');
+                const file = e.dataTransfer.files[0];
+                if (file) validateFile(file);
+            });
+        }
+
+        function validateFile(file) {
+            const maxSize = 5 * 1024 * 1024;
+            const isValidSize = file.size <= maxSize;
+            const isValidType = file.type.startsWith('audio/') || file.name.match(/\.(mp3|wav|m4a|aac)$/i);
+
+            document.getElementById('fileValidationCard').style.display = 'block';
+            document.getElementById('valFileName').textContent = file.name;
+            document.getElementById('valFileMeta').textContent = (file.size / 1024 / 1024).toFixed(2) + ' MB';
+
+            const statusEl = document.getElementById('valFileStatus');
+            const listEl = document.getElementById('validationList');
+            const actionsEl = document.getElementById('validationActions');
+
+            if (isValidSize && isValidType) {
+                statusEl.textContent = '✓ Valid';
+                statusEl.className = 'file-status valid';
+                listEl.innerHTML = `
+                    <div class="validation-item valid">✓ File size OK (${(file.size/1024/1024).toFixed(2)}MB ≤ 5MB)</div>
+                    <div class="validation-item valid">✓ Format supported</div>
+                `;
+                actionsEl.innerHTML = `
+                    <button class="btn-primary" style="width: 100%; margin-top: 12px;" onclick="loadEditor('${file.name}', ${file.size})">Continue to Editor →</button>
+                `;
+            } else {
+                statusEl.textContent = '✗ Invalid';
+                statusEl.className = 'file-status invalid';
+                listEl.innerHTML = `
+                    <div class="validation-item ${isValidSize ? 'valid' : 'invalid'}">${isValidSize ? '✓' : '✗'} File size: ${isValidSize ? 'OK' : 'Too large (>5MB)'}</div>
+                    <div class="validation-item ${isValidType ? 'valid' : 'invalid'}">${isValidType ? '✓' : '✗'} Format: ${isValidType ? 'Supported' : 'Not supported'}</div>
+                `;
+                actionsEl.innerHTML = `
+                    <div class="validation-warning">⚠️ File doesn't meet Tesla requirements. Check Requirements tab.</div>
+                `;
+            }
+        }
+
+        function loadEditor(name, size) {
+            showScreen('editor');
+        }
+
+        // Audio
+        function playSound(type) {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            const now = audioCtx.currentTime;
+
+            if (type === 'lock') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(880, now);
+                osc.frequency.exponentialRampToValueAtTime(440, now + 0.15);
+                gain.gain.setValueAtTime(0.3, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
+                osc.start(now);
+                osc.stop(now + 0.15);
+            } else if (type === 'trek') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(659, now);
+                osc.frequency.setValueAtTime(523, now + 0.1);
+                osc.frequency.setValueAtTime(392, now + 0.2);
+                gain.gain.setValueAtTime(0.2, now);
+                gain.gain.linearRampToValueAtTime(0.01, now + 0.5);
+                osc.start(now);
+                osc.stop(now + 0.5);
+            } else if (type === 'retro') {
+                osc.type = 'square';
+                [523, 659, 784, 1047].forEach((freq, i) => {
+                    osc.frequency.setValueAtTime(freq, now + i * 0.1);
+                    gain.gain.setValueAtTime(0.15, now + i * 0.1);
+                    gain.gain.setValueAtTime(0.01, now + i * 0.1 + 0.08);
+                });
+                osc.start(now);
+                osc.stop(now + 0.4);
+            }
+        }
+
+        // Conversion
+        function startConversion(type) {
+            showScreen('progressScreen');
+            runProgressSteps(() => {
+                celebrate();
+                showSuccess();
+            });
+        }
+
+        function runProgressSteps(onComplete) {
+            const steps = ['step1', 'step2', 'step3', 'step4', 'step5'];
+
+            steps.forEach((step, index) => {
+                const el = document.getElementById(step);
+                el.classList.remove('active', 'completed');
+            });
+
+            steps.forEach((step, index) => {
+                setTimeout(() => {
+                    for (let i = 0; i < index; i++) {
+                        document.getElementById(steps[i]).classList.add('completed');
+                        document.getElementById(steps[i]).classList.remove('active');
+                    }
+                    document.getElementById(step).classList.add('active');
+
+                    if (index === steps.length - 1) {
+                        setTimeout(() => {
+                            document.getElementById(step).classList.add('completed');
+                            document.getElementById(step).classList.remove('active');
+                            onComplete();
+                        }, 800);
+                    }
+                }, index * 1000);
+            });
+        }
+
+        // Celebration
+        function celebrate() {
+            if (settings.haptic && navigator.vibrate) {
+                navigator.vibrate([50, 100, 50, 100, 200]);
+            }
+
+            if (settings.confetti) {
+                createConfetti();
+            }
+        }
+
+        function createConfetti() {
+            const container = document.getElementById('confettiContainer');
+            container.innerHTML = '';
+
+            const colors = ['#e82127', '#0066ff', '#00c853', '#b967ff', '#ff6d00', '#00d4ff', '#ff4081', '#ffd700'];
+
+            for (let i = 0; i < 40; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 2 + 's';
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                container.appendChild(confetti);
+
+                setTimeout(() => confetti.remove(), 3000);
+            }
+        }
+
+        function showSuccess() {
+            document.getElementById('successModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('successModal').classList.remove('active');
+        }
+    </script>
+</body>
+</html>

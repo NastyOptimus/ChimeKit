@@ -1,0 +1,244 @@
+{
+  "builtTestProducts" : [
+
+  ],
+  "copyCommands" : {
+
+  },
+  "explicitTargetDependencyImportCheckingMode" : {
+    "none" : {
+
+    }
+  },
+  "generatedSourceTargetSet" : [
+
+  ],
+  "pluginDescriptions" : [
+
+  ],
+  "swiftCommands" : {
+    "C.ChimeKitDemo-x86_64-apple-macosx14.0-debug.module" : {
+      "executable" : "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "fileList" : "/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo.build/sources",
+      "importPath" : "/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/jeremy/.openclaw/workspace/chimekit/macos/ChimeKitDemo/ChimeKitDemoApp.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jeremy/.openclaw/workspace/chimekit/macos/ChimeKitDemo/ContentView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo.build/sources"
+        }
+      ],
+      "isLibrary" : false,
+      "moduleName" : "ChimeKitDemo",
+      "moduleOutputPath" : "/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/Modules/ChimeKitDemo.swiftmodule",
+      "objects" : [
+        "/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo.build/ChimeKitDemoApp.swift.o",
+        "/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo.build/ContentView.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "x86_64-apple-macosx13.0",
+        "-enable-batch-mode",
+        "-index-store-path",
+        "/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-j4",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-module-cache-path",
+        "/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-Xfrontend",
+        "-entry-point-function-name",
+        "-Xfrontend",
+        "ChimeKitDemo_main",
+        "-swift-version",
+        "5",
+        "-enable-experimental-feature",
+        "BareSlashRegexLiterals",
+        "-F",
+        "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+        "-sdk",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "macos"
+      ],
+      "outputFileMapPath" : "/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo.build/ChimeKitDemoApp.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo.build/ContentView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/Modules/ChimeKitDemo.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/jeremy/.openclaw/workspace/chimekit/macos/ChimeKitDemo/ChimeKitDemoApp.swift",
+        "/Users/jeremy/.openclaw/workspace/chimekit/macos/ChimeKitDemo/ContentView.swift"
+      ],
+      "tempsPath" : "/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo.build",
+      "wholeModuleOptimization" : false
+    }
+  },
+  "swiftFrontendCommands" : {
+
+  },
+  "swiftTargetScanArgs" : {
+    "ChimeKitDemo" : [
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc",
+      "-module-name",
+      "ChimeKitDemo",
+      "-package-name",
+      "macos",
+      "-incremental",
+      "-c",
+      "/Users/jeremy/.openclaw/workspace/chimekit/macos/ChimeKitDemo/ChimeKitDemoApp.swift",
+      "/Users/jeremy/.openclaw/workspace/chimekit/macos/ChimeKitDemo/ContentView.swift",
+      "-I",
+      "/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/Modules",
+      "-target",
+      "x86_64-apple-macosx13.0",
+      "-enable-batch-mode",
+      "-index-store-path",
+      "/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-j4",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-module-cache-path",
+      "/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-Xfrontend",
+      "-entry-point-function-name",
+      "-Xfrontend",
+      "ChimeKitDemo_main",
+      "-swift-version",
+      "5",
+      "-enable-experimental-feature",
+      "BareSlashRegexLiterals",
+      "-F",
+      "/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
+      "-sdk",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "macos",
+      "-driver-use-frontend-path",
+      "/Library/Developer/CommandLineTools/usr/bin/swiftc"
+    ]
+  },
+  "targetDependencyMap" : {
+    "ChimeKitDemo" : [
+
+    ]
+  },
+  "testDiscoveryCommands" : {
+
+  },
+  "testEntryPointCommands" : {
+
+  },
+  "writeCommands" : {
+    "/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo-entitlement.plist" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<entitlement-plist>"
+        },
+        {
+          "kind" : "virtual",
+          "name" : "<com.apple.security.get-task-allow>"
+        }
+      ],
+      "outputFilePath" : "/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo-entitlement.plist"
+    },
+    "/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jeremy/.openclaw/workspace/chimekit/macos/ChimeKitDemo/ChimeKitDemoApp.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jeremy/.openclaw/workspace/chimekit/macos/ChimeKitDemo/ContentView.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo.build/sources"
+    },
+    "/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo.product/Objects.LinkFileList" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<link-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo.build/ChimeKitDemoApp.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo.build/ContentView.swift.o"
+        }
+      ],
+      "outputFilePath" : "/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo.product/Objects.LinkFileList"
+    },
+    "/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt" : {
+      "alwaysOutOfDate" : true,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<swift-get-version>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Library/Developer/CommandLineTools/usr/bin/swiftc"
+        }
+      ],
+      "outputFilePath" : "/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt"
+    }
+  }
+}

@@ -4,111 +4,168 @@ struct RootView: View {
     @StateObject private var model = ChimeKitModel()
     @StateObject private var player = AudioPlayerManager()
     
+    @State private var selectedTab = 0
     @State private var showingImporter = false
     @State private var showingUSBWizard = false
     @State private var showingPresetSelector = false
     @State private var showingQRShare = false
+    @State private var showingColorPicker = false
+    @State private var showingTransferGuide = false
     @State private var isExporting = false
     @State private var showSuccess = false
+    @AppStorage("appAccentColor") private var accentColorHex: String = "#00B4D8"
+    
+    var accentColor: Color {
+        Color(hex: accentColorHex) ?? SpaceXTheme.accent
+    }
     
     var body: some View {
-        NavigationView {
-            ZStack {
-                SpaceXTheme.background.ignoresSafeArea()
-                
-                VStack(spacing: 0) {
-                    // Progress indicator at top
-                    if model.audioURL != nil {
-                        ProgressIndicator(currentStep: currentStep, totalSteps: 4)
-                            .padding(.horizontal)
-                            .padding(.top, 8)
-                    }
-                    
-                    ScrollView {
-                        VStack(spacing: SpaceXTheme.spacingLG) {
-                            if model.audioURL == nil {
-                                WelcomeView(
-                                    onImport: { showingImporter = true },
-                                    onPreset: { showingPresetSelector = true }
-                                )
-                            } else {
-                                EditorView(model: model, player: player)
+        TabView(selection: $selectedTab) {
+            // Main Editor Tab
+            NavigationView {
+                editorTabContent
+                    .navigationTitle("ChimeKit")
+                    .navigationBarTitleDisplayMode(.large)
+                    .toolbar {
+                        ToolbarItem(placement: .navigationBarTrailing) {
+                            Button {
+                                showingColorPicker = true
+                            } label: {
+                                Circle()
+                                    .fill(accentColor)
+                                    .frame(width: 24, height: 24)
+                                    .overlay(
+                                        Circle()
+                                            .stroke(Color.white.opacity(0.3), lineWidth: 1)
+                                    )
                             }
                         }
-                        .padding()
                     }
-                    
-                    // Bottom action bar
-                    if model.audioURL != nil {
-                        ActionBar(
-                            model: model,
-                            isExporting: $isExporting,
-                            showingQRShare: $showingQRShare,
-                            onExport: { showingUSBWizard = true },
-                            onReimport: { 
-                                player.stop()
-                                showingImporter = true 
-                            }
-                        )
-                        .padding()
-                        .background(
-                            SpaceXTheme.surface
-                                .overlay(
-                                    Rectangle()
-                                        .fill(Color.white.opacity(0.05))
-                                        .frame(height: 1)
-                                        .frame(maxHeight: .infinity, alignment: .top)
-                                )
-                        )
+            }
+            .tabItem {
+                Label("Create", systemImage: "waveform")
+            }
+            .tag(0)
+            
+            // Quickstart Library Tab
+            NavigationView {
+                QuickstartLibraryView()
+            }
+            .tabItem {
+                Label("Library", systemImage: "music.note.list")
+            }
+            .tag(1)
+            
+            // Instructions Tab
+            NavigationView {
+                InstructionsMenuView()
+            }
+            .tabItem {
+                Label("Guide", systemImage: "book.fill")
+            }
+            .tag(2)
+        }
+        .accentColor(accentColor)
+        .sheet(isPresented: $showingImporter) {
+            DocumentPickerSheet(model: model, player: player)
+        }
+        .sheet(isPresented: $showingUSBWizard) {
+            USBWizardFlow(isPresented: $showingUSBWizard, model: model, player: player)
+        }
+        .sheet(isPresented: $showingPresetSelector) {
+            PresetSelectorView(model: model, isPresented: $showingPresetSelector)
+        }
+        .sheet(isPresented: $showingQRShare) {
+            if let url = model.audioURL {
+                QRShareSheet(audioURL: url, filename: model.filename, isPresented: $showingQRShare)
+            }
+        }
+        .sheet(isPresented: $showingColorPicker) {
+            ColorWheelSheet(isPresented: $showingColorPicker, selectedColor: Binding(
+                get: { accentColor },
+                set: { newColor in
+                    if let hex = newColor.toHex() {
+                        accentColorHex = hex
                     }
                 }
-            }
-            .navigationTitle("ChimeKit")
-            .navigationBarTitleDisplayMode(.large)
-            .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    if model.audioURL != nil {
-                        Button {
-                            showingImporter = true
-                        } label: {
-                            Image(systemName: "arrow.triangle.2.circlepath")
-                                .font(.system(size: 16, weight: .semibold))
-                        }
-                    }
-                }
-            }
-            .sheet(isPresented: $showingImporter) {
-                DocumentPickerSheet(model: model, player: player)
-            }
-            .sheet(isPresented: $showingUSBWizard) {
-                USBWizardFlow(isPresented: $showingUSBWizard, model: model, player: player)
-            }
-            .sheet(isPresented: $showingPresetSelector) {
-                PresetSelectorView(model: model, isPresented: $showingPresetSelector)
-            }
-            .sheet(isPresented: $showingQRShare) {
-                if let url = model.audioURL {
-                    QRShareSheet(audioURL: url, filename: model.filename, isPresented: $showingQRShare)
-                }
-            }
-            .overlay {
-                if showSuccess {
-                    SuccessOverlay()
-                        .transition(.opacity.combined(with: .scale))
-                        .onAppear {
-                            DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
-                                withAnimation {
-                                    showSuccess = false
-                                }
+            ))
+        }
+        .sheet(isPresented: $showingTransferGuide) {
+            TransferInstructionsView()
+        }
+        .overlay {
+            if showSuccess {
+                SuccessOverlay()
+                    .transition(.opacity.combined(with: .scale))
+                    .onAppear {
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+                            withAnimation {
+                                showSuccess = false
                             }
                         }
-                }
+                    }
             }
         }
         .onChange(of: model.audioURL) { _ in
             if let url = model.audioURL {
                 Task {
                     try? await player.load(url: url)
+                }
+            }
+        }
+    }
+    
+    // MARK: - Editor Tab Content
+    
+    private var editorTabContent: some View {
+        ZStack {
+            SpaceXTheme.background.ignoresSafeArea()
+            
+            VStack(spacing: 0) {
+                // Progress indicator at top
+                if model.audioURL != nil {
+                    ProgressIndicator(currentStep: currentStep, totalSteps: 4)
+                        .padding(.horizontal)
+                        .padding(.top, 8)
+                }
+                
+                ScrollView {
+                    VStack(spacing: SpaceXTheme.spacingLG) {
+                        if model.audioURL == nil {
+                            WelcomeView(
+                                onImport: { showingImporter = true },
+                                onPreset: { showingPresetSelector = true },
+                                onLibrary: { selectedTab = 1 }
+                            )
+                        } else {
+                            MainEditorView(model: model, player: player)
+                        }
+                    }
+                    .padding()
+                }
+                
+                // Bottom action bar
+                if model.audioURL != nil {
+                    ActionBar(
+                        model: model,
+                        isExporting: $isExporting,
+                        showingQRShare: $showingQRShare,
+                        onExport: { showingUSBWizard = true },
+                        onReimport: { 
+                            player.stop()
+                            showingImporter = true 
+                        }
+                    )
+                    .padding()
+                    .background(
+                        SpaceXTheme.surface
+                            .overlay(
+                                Rectangle()
+                                    .fill(Color.white.opacity(0.05))
+                                    .frame(height: 1)
+                                    .frame(maxHeight: .infinity, alignment: .top)
+                            )
+                    )
                 }
             }
         }
@@ -127,6 +184,7 @@ struct RootView: View {
 struct WelcomeView: View {
     let onImport: () -> Void
     let onPreset: () -> Void
+    let onLibrary: () -> Void
     
     var body: some View {
         VStack(spacing: SpaceXTheme.spacingXL) {
@@ -156,6 +214,12 @@ struct WelcomeView: View {
                     title: "Import Audio",
                     icon: "waveform",
                     action: onImport
+                )
+                
+                SpaceXSecondaryButton(
+                    title: "Browse Sound Library",
+                    icon: "music.note.list",
+                    action: onLibrary
                 )
                 
                 SpaceXSecondaryButton(
@@ -261,9 +325,9 @@ struct StepLine: View {
     }
 }
 
-// MARK: - Editor View
+// MARK: - Main Editor View
 
-struct EditorView: View {
+struct MainEditorView: View {
     @ObservedObject var model: ChimeKitModel
     @ObservedObject var player: AudioPlayerManager
     
@@ -275,8 +339,8 @@ struct EditorView: View {
             // Waveform with playback
             WaveformSection(model: model, player: player)
             
-            // Loudness
-            LoudnessSelector(selected: $model.loudness)
+            // Loudness & Normalization
+            AudioEnhancementSection(model: model)
             
             // Filename
             FilenameEditor(model: model)
@@ -419,11 +483,38 @@ struct WaveformSection: View {
     }
 }
 
-struct LoudnessSelector: View {
-    @Binding var selected: LoudnessPreset
+struct AudioEnhancementSection: View {
+    @ObservedObject var model: ChimeKitModel
     
     var body: some View {
         VStack(alignment: .leading, spacing: SpaceXTheme.spacingSM) {
+            // Normalization toggle
+            HStack {
+                Image(systemName: "waveform")
+                    .foregroundColor(SpaceXTheme.accent)
+                
+                Toggle("Auto-Normalize", isOn: $model.enableNormalization)
+                    .toggleStyle(SwitchToggleStyle(tint: SpaceXTheme.accent))
+                    .font(SpaceXTheme.fontBody)
+                
+                Spacer()
+                
+                Button(action: {
+                    // Show info about normalization
+                }) {
+                    Image(systemName: "info.circle")
+                        .foregroundColor(SpaceXTheme.textSecondary)
+                }
+            }
+            
+            Text("Balances loudness to broadcast standard (-14 LUFS)")
+                .font(SpaceXTheme.fontCaption)
+                .foregroundColor(SpaceXTheme.textSecondary)
+            
+            Divider()
+                .background(SpaceXTheme.textSecondary.opacity(0.3))
+            
+            // Loudness preset
             Text("Volume Boost")
                 .font(SpaceXTheme.fontCaption)
                 .foregroundColor(SpaceXTheme.textMuted)
@@ -432,21 +523,26 @@ struct LoudnessSelector: View {
                 ForEach(LoudnessPreset.allCases) { preset in
                     LoudnessButton(
                         preset: preset,
-                        isSelected: selected == preset
+                        isSelected: model.loudness == preset
                     ) {
                         withAnimation(.spring(duration: 0.2)) {
-                            selected = preset
+                            model.loudness = preset
                         }
                     }
                 }
             }
+            
+            Text(model.loudness.description)
+                .font(SpaceXTheme.fontCaption)
+                .foregroundColor(SpaceXTheme.textSecondary)
         }
+        .padding()
+        .spacexCard()
     }
 }
 
 struct FilenameEditor: View {
     @ObservedObject var model: ChimeKitModel
-    @State private var isEditing = false
     
     var body: some View {
         VStack(alignment: .leading, spacing: SpaceXTheme.spacingSM) {
@@ -457,7 +553,7 @@ struct FilenameEditor: View {
                 
                 Spacer()
                 
-                if !model.filename.isValidTeslaFilename {
+                if !model.filenameValidation.isOk {
                     Label("Invalid", systemImage: "exclamationmark.triangle.fill")
                         .font(.system(size: 11))
                         .foregroundColor(SpaceXTheme.warning)
@@ -470,8 +566,11 @@ struct FilenameEditor: View {
                     .textFieldStyle(SpaceXTextFieldStyle())
                     .autocapitalization(.none)
                     .disableAutocorrection(true)
+                    .onChange(of: model.filename) { _ in
+                        model.validateFilename()
+                    }
                 
-                if !model.filename.isValidTeslaFilename {
+                if !model.filenameValidation.isOk {
                     Button("Fix") {
                         withAnimation {
                             model.autoFixFilename()
@@ -481,9 +580,9 @@ struct FilenameEditor: View {
                 }
             }
             
-            Text("Use: a-z, 0-9, _, -, .")
+            Text(model.filenameValidation.isOk ? "Ready to export" : model.filenameValidation.message)
                 .font(.system(size: 11))
-                .foregroundColor(SpaceXTheme.textMuted)
+                .foregroundColor(model.filenameValidation.isOk ? SpaceXTheme.success : SpaceXTheme.textMuted)
         }
     }
 }
@@ -586,5 +685,131 @@ struct SuccessOverlay: View {
             .cornerRadius(SpaceXTheme.cornerRadius)
             .shadow(color: Color.black.opacity(0.5), radius: 20)
         }
+    }
+}
+
+// MARK: - Instructions Menu View
+
+struct InstructionsMenuView: View {
+    var body: some View {
+        ZStack {
+            SpaceXTheme.background.ignoresSafeArea()
+            
+            List {
+                Section(header: Text("Getting Started").foregroundColor(SpaceXTheme.textSecondary)) {
+                    NavigationLink(destination: TeslaGuideView(isPresented: .constant(true))) {
+                        Label("Tesla Installation Guide", systemImage: "car.fill")
+                    }
+                    
+                    NavigationLink(destination: TransferInstructionsView()) {
+                        Label("Transfer to USB", systemImage: "externaldrive.fill")
+                    }
+                }
+                
+                Section(header: Text("Quick Reference").foregroundColor(SpaceXTheme.textSecondary)) {
+                    HStack {
+                        Label("USB Format", systemImage: "externaldrive.badge.checkmark")
+                        Spacer()
+                        Text("exFAT or FAT32")
+                            .foregroundColor(SpaceXTheme.textSecondary)
+                    }
+                    
+                    HStack {
+                        Label("Folder Name", systemImage: "folder.fill")
+                        Spacer()
+                        Text("Boombox")
+                            .foregroundColor(SpaceXTheme.textSecondary)
+                    }
+                    
+                    HStack {
+                        Label("Max Sounds", systemImage: "number")
+                        Spacer()
+                        Text("First 5 alphabetically")
+                            .foregroundColor(SpaceXTheme.textSecondary)
+                    }
+                    
+                    HStack {
+                        Label("File Types", systemImage: "doc.fill")
+                        Spacer()
+                        Text(".m4a, .wav, .mp3")
+                            .foregroundColor(SpaceXTheme.textSecondary)
+                    }
+                }
+                
+                Section(header: Text("Tips").foregroundColor(SpaceXTheme.textSecondary)) {
+                    VStack(alignment: .leading, spacing: SpaceXTheme.spacingSM) {
+                        TipRow(icon: "textformat.abc", text: "Use numbers for ordering: 01_sound, 02_sound")
+                        TipRow(icon: "scissors", text: "Keep lock sounds under 2 seconds")
+                        TipRow(icon: "waveform", text: "Enable Auto-Normalize for consistent volume")
+                        TipRow(icon: "exclamationmark.triangle", text: "Boombox folder cannot be shared with Dashcam")
+                    }
+                }
+            }
+            .listStyle(InsetGroupedListStyle())
+        }
+        .navigationTitle("Instructions")
+    }
+}
+
+struct TipRow: View {
+    let icon: String
+    let text: String
+    
+    var body: some View {
+        HStack(spacing: SpaceXTheme.spacingSM) {
+            Image(systemName: icon)
+                .foregroundColor(SpaceXTheme.accent)
+                .frame(width: 24)
+            
+            Text(text)
+                .font(SpaceXTheme.fontBody)
+                .foregroundColor(.white)
+        }
+        .padding(.vertical, 4)
+    }
+}
+
+// MARK: - Color Extensions
+
+extension Color {
+    init?(hex: String) {
+        let hex = hex.trimmingCharacters(in: CharacterSet.alphanumerics.inverted)
+        var int: UInt64 = 0
+        Scanner(string: hex).scanHexInt64(&int)
+        let a, r, g, b: UInt64
+        switch hex.count {
+        case 3: // RGB (12-bit)
+            (a, r, g, b) = (255, (int >> 8) * 17, (int >> 4 & 0xF) * 17, (int & 0xF) * 17)
+        case 6: // RGB (24-bit)
+            (a, r, g, b) = (255, int >> 16, int >> 8 & 0xFF, int & 0xFF)
+        case 8: // ARGB (32-bit)
+            (a, r, g, b) = (int >> 24, int >> 16 & 0xFF, int >> 8 & 0xFF, int & 0xFF)
+        default:
+            return nil
+        }
+        self.init(
+            .sRGB,
+            red: Double(r) / 255,
+            green: Double(g) / 255,
+            blue:  Double(b) / 255,
+            opacity: Double(a) / 255
+        )
+    }
+    
+    func toHex() -> String? {
+        let uic = UIColor(self)
+        guard let components = uic.cgColor.components, components.count >= 3 else {
+            return nil
+        }
+        let r = Float(components[0])
+        let g = Float(components[1])
+        let b = Float(components[2])
+        return String(format: "%02lX%02lX%02lX", lroundf(r * 255), lroundf(g * 255), lroundf(b * 255))
+    }
+}
+
+struct RootView_Previews: PreviewProvider {
+    static var previews: some View {
+        RootView()
     }
 }

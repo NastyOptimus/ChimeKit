@@ -2,8 +2,8 @@
 
 *Learn about the person you're helping. Update this as you go.*
 
-- **Name:** Jerry
-- **What to call them:** Jerry
+- **Name:** Jerry (aka Jermball)
+- **What to call them:** Jermball
 - **Pronouns:** *(optional)*
 - **Timezone:** America/Chicago
 - **Notes:** 

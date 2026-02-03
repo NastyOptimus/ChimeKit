@@ -1,0 +1,81 @@
+client:
+  name: basic
+  file-system: device-agnostic
+tools: {}
+targets:
+  "ChimeKitDemo-x86_64-apple-macosx14.0-debug.exe": ["<ChimeKitDemo-x86_64-apple-macosx14.0-debug.exe>"]
+  "ChimeKitDemo-x86_64-apple-macosx14.0-debug.module": ["<ChimeKitDemo-x86_64-apple-macosx14.0-debug.module>"]
+  "PackageStructure": ["<PackageStructure>"]
+  "main": ["<ChimeKitDemo-x86_64-apple-macosx14.0-debug.exe>","<ChimeKitDemo-x86_64-apple-macosx14.0-debug.module>"]
+  "test": ["<ChimeKitDemo-x86_64-apple-macosx14.0-debug.exe>","<ChimeKitDemo-x86_64-apple-macosx14.0-debug.module>"]
+default: "main"
+nodes:
+  "/Users/jeremy/.openclaw/workspace/chimekit/macos/ChimeKitDemo/":
+    is-directory-structure: true
+    content-exclusion-patterns: [".git",".build"]
+  "/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo":
+    is-mutated: true
+commands:
+  "/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo-entitlement.plist":
+    tool: write-auxiliary-file
+    inputs: ["<entitlement-plist>","<com.apple.security.get-task-allow>"]
+    outputs: ["/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo-entitlement.plist"]
+    description: "Write auxiliary file /Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo-entitlement.plist"
+
+  "/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo.build/sources":
+    tool: write-auxiliary-file
+    inputs: ["<sources-file-list>","/Users/jeremy/.openclaw/workspace/chimekit/macos/ChimeKitDemo/ChimeKitDemoApp.swift","/Users/jeremy/.openclaw/workspace/chimekit/macos/ChimeKitDemo/ContentView.swift"]
+    outputs: ["/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo.build/sources"]
+    description: "Write auxiliary file /Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo.build/sources"
+
+  "/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo.product/Objects.LinkFileList":
+    tool: write-auxiliary-file
+    inputs: ["<link-file-list>","/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo.build/ChimeKitDemoApp.swift.o","/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo.build/ContentView.swift.o"]
+    outputs: ["/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo.product/Objects.LinkFileList"]
+    description: "Write auxiliary file /Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo.product/Objects.LinkFileList"
+
+  "/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt":
+    tool: write-auxiliary-file
+    inputs: ["<swift-get-version>","/Library/Developer/CommandLineTools/usr/bin/swiftc"]
+    outputs: ["/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt"]
+    always-out-of-date: "true"
+    description: "Write auxiliary file /Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt"
+
+  "<ChimeKitDemo-x86_64-apple-macosx14.0-debug.exe>":
+    tool: phony
+    inputs: ["<ChimeKitDemo-x86_64-apple-macosx14.0-debug.exe-CodeSigning>"]
+    outputs: ["<ChimeKitDemo-x86_64-apple-macosx14.0-debug.exe>"]
+
+  "<ChimeKitDemo-x86_64-apple-macosx14.0-debug.module>":
+    tool: phony
+    inputs: ["/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo.build/ChimeKitDemoApp.swift.o","/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo.build/ContentView.swift.o","/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/Modules/ChimeKitDemo.swiftmodule"]
+    outputs: ["<ChimeKitDemo-x86_64-apple-macosx14.0-debug.module>"]
+
+  "C.ChimeKitDemo-x86_64-apple-macosx14.0-debug.exe":
+    tool: shell
+    inputs: ["/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo.build/ChimeKitDemoApp.swift.o","/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo.build/ContentView.swift.o","/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo.product/Objects.LinkFileList"]
+    outputs: ["/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo"]
+    description: "Linking ./.build/x86_64-apple-macosx/debug/ChimeKitDemo"
+    args: ["/Library/Developer/CommandLineTools/usr/bin/swiftc","-L","/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug","-o","/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo","-module-name","ChimeKitDemo","-Xlinker","-no_warn_duplicate_libraries","-emit-executable","-Xlinker","-alias","-Xlinker","_ChimeKitDemo_main","-Xlinker","_main","-Xlinker","-rpath","-Xlinker","@loader_path","@/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo.product/Objects.LinkFileList","-enable-experimental-feature","BareSlashRegexLiterals","-target","x86_64-apple-macosx13.0","-Xlinker","-add_ast_path","-Xlinker","/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/Modules/ChimeKitDemo.swiftmodule","-F","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-sdk","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-g","-Xlinker","-rpath","-Xlinker","/Library/Developer/CommandLineTools/Library/Developer/Frameworks"]
+
+  "C.ChimeKitDemo-x86_64-apple-macosx14.0-debug.exe-entitlements":
+    tool: shell
+    inputs: ["/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo","/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo-entitlement.plist"]
+    outputs: ["<ChimeKitDemo-x86_64-apple-macosx14.0-debug.exe-CodeSigning>"]
+    description: "Applying debug entitlements to ./.build/x86_64-apple-macosx/debug/ChimeKitDemo"
+    args: ["codesign","--force","--sign","-","--entitlements","/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo-entitlement.plist","/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo"]
+
+  "C.ChimeKitDemo-x86_64-apple-macosx14.0-debug.module":
+    tool: shell
+    inputs: ["/Users/jeremy/.openclaw/workspace/chimekit/macos/ChimeKitDemo/ChimeKitDemoApp.swift","/Users/jeremy/.openclaw/workspace/chimekit/macos/ChimeKitDemo/ContentView.swift","/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/swift-version--1AB21518FC5DEDBE.txt","/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo.build/sources"]
+    outputs: ["/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo.build/ChimeKitDemoApp.swift.o","/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo.build/ContentView.swift.o","/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/Modules/ChimeKitDemo.swiftmodule"]
+    description: "Compiling Swift Module 'ChimeKitDemo' (2 sources)"
+    args: ["/Library/Developer/CommandLineTools/usr/bin/swiftc","-module-name","ChimeKitDemo","-emit-dependencies","-emit-module","-emit-module-path","/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/Modules/ChimeKitDemo.swiftmodule","-output-file-map","/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo.build/output-file-map.json","-incremental","-c","@/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo.build/sources","-I","/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/Modules","-target","x86_64-apple-macosx13.0","-enable-batch-mode","-index-store-path","/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/index/store","-Onone","-enable-testing","-j4","-DSWIFT_PACKAGE","-DDEBUG","-module-cache-path","/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ModuleCache","-parseable-output","-Xfrontend","-entry-point-function-name","-Xfrontend","ChimeKitDemo_main","-swift-version","5","-enable-experimental-feature","BareSlashRegexLiterals","-F","/Library/Developer/CommandLineTools/Library/Developer/Frameworks","-sdk","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-g","-Xcc","-isysroot","-Xcc","/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk","-Xcc","-fPIC","-Xcc","-g","-package-name","macos"]
+
+  "PackageStructure":
+    tool: package-structure-tool
+    inputs: ["/Users/jeremy/.openclaw/workspace/chimekit/macos/ChimeKitDemo/","/Users/jeremy/.openclaw/workspace/chimekit/macos/Package.swift","/Users/jeremy/.openclaw/workspace/chimekit/macos/Package.resolved"]
+    outputs: ["<PackageStructure>"]
+    description: "Planning build"
+    allow-missing-inputs: true
+

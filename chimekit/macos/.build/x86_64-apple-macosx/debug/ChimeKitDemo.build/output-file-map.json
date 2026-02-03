@@ -1,0 +1,17 @@
+{
+  "": {
+    "swift-dependencies": "/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo.build/master.swiftdeps"
+  },
+  "/Users/jeremy/.openclaw/workspace/chimekit/macos/ChimeKitDemo/ChimeKitDemoApp.swift": {
+    "dependencies": "/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo.build/ChimeKitDemoApp.d",
+    "object": "/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo.build/ChimeKitDemoApp.swift.o",
+    "swiftmodule": "/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo.build/ChimeKitDemoApp~partial.swiftmodule",
+    "swift-dependencies": "/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo.build/ChimeKitDemoApp.swiftdeps"
+  },
+  "/Users/jeremy/.openclaw/workspace/chimekit/macos/ChimeKitDemo/ContentView.swift": {
+    "dependencies": "/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo.build/ContentView.d",
+    "object": "/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo.build/ContentView.swift.o",
+    "swiftmodule": "/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo.build/ContentView~partial.swiftmodule",
+    "swift-dependencies": "/Users/jeremy/.openclaw/workspace/chimekit/macos/.build/x86_64-apple-macosx/debug/ChimeKitDemo.build/ContentView.swiftdeps"
+  }
+}
