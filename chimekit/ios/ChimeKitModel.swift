@@ -5,6 +5,7 @@ final class ChimeKitModel: ObservableObject {
     @Published var clip: ImportedClip?
     @Published var isShowingImporter: Bool = false
     @Published var mode: ChimeMode = .lock
+    @Published var loudness: LoudnessPreset = .loud
 
     func requestImport() {
         isShowingImporter = true

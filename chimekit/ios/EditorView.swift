@@ -31,8 +31,28 @@ struct EditorView: View {
                     }
                 )
 
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: 12) {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Loudness")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(.secondary)
+
+                    Picker("Loudness", selection: $model.loudness) {
+                        ForEach(LoudnessPreset.allCases) { p in
+                            Text(p.label).tag(p)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+
+                    Text("Adds +\(Int(model.loudness.gainDb)) dB after normalization.")
+                        .font(.system(size: 12))
+                        .foregroundStyle(.secondary)
+                }
+
+                Divider().opacity(0.4)
+
                 Text("Filename")
+
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(.secondary)
 

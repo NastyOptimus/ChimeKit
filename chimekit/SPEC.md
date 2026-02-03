@@ -8,7 +8,7 @@
 1. Import a sound
 2. Choose mode: Lock sound / Boombox horn
 3. Trim (default keeps it short; horn mode emphasizes first 5 seconds)
-4. Clean-up: normalize volume + optional fade-in/out
+4. Clean-up: normalize volume + optional fade-in/out + loudness preset
 5. Name + validate (Tesla-safe characters)
 6. Export (WAV/MP3) via Files / share sheet
 7. USB guide: create `Boombox/` folder at drive root, first 5 alphabetically
@@ -26,6 +26,7 @@
 - Audio pipeline (offline):
   - trim
   - normalize to a target LUFS-ish proxy (RMS target) and ceiling limiter (simple)
+  - loudness preset gain: Loud / Louder / Loudest
   - fade-in/out (10–40ms)
 
 ### Tesla compatibility assistant
