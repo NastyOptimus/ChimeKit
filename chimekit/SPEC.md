@@ -1,17 +1,21 @@
 # ChimeKit – Product Spec (v0)
 
 ## Product vibe
-- Tesla-minimal UI (quiet typography, big affordances, very few knobs)
+- **SpaceX web aesthetic** (dark, high-contrast, clean grids, subtle glow/gradient accents, crisp typography)
+- **Tesla-minimal interaction** (big affordances, very few knobs)
 - “Clean AI feel” = helpful defaults + one-tap fixes, not chatbots everywhere
+- Child-simple: every screen answers “what do I do next?” with one primary action
 
-## Primary user journey (60–90s)
-1. Import a sound
-2. Choose mode: Lock sound / Boombox horn
-3. Trim (default keeps it short; horn mode emphasizes first 5 seconds)
-4. Clean-up: normalize volume + optional fade-in/out + loudness preset
-5. Name + validate (Tesla-safe characters)
-6. Export (WAV/MP3) via Files / share sheet
-7. USB guide: create `Boombox/` folder at drive root, first 5 alphabetically
+## Primary user journey (child-simple)
+1. Tap **Import**
+2. Tap **Lock** or **Horn**
+3. Tap **Trim** (or accept the automatic trim)
+4. Tap **Loud / Louder / Loudest**
+5. Tap **Fix Name** (auto-renames to Tesla-safe + prefixes for ordering)
+6. Tap **Export to USB** (Files picker)
+7. Done: shows the exact in-car clicks
+
+Target time: ~30–60s for a typical lock chime.
 
 ## MVP features
 ### Import
@@ -29,10 +33,16 @@
   - loudness preset gain: Loud / Louder / Loudest
   - fade-in/out (10–40ms)
 
-### Tesla compatibility assistant
+### Tesla compatibility assistant (streamlined)
 - Filename validator (allowed: a–z A–Z 0–9 . - _)
-- “Top 5” helper:
-  - user selects up to 5 exports; app suggests prefixing `01_` … `05_` so alphabetical ordering is deterministic
+- **One-tap “Fix name”**
+  - removes unsupported characters
+  - converts spaces → `_`
+  - optional auto-prefix `01_` … `05_` so alphabetical ordering is deterministic
+- **USB wizard (kid-proof)**
+  - user picks a destination folder in Files
+  - app instructs: create/select `Boombox/` at USB root
+  - app warns if user selects a Dashcam folder (Tesla says Boombox drive can’t be shared)
 - In-car instructions & port reminder (front vs glovebox)
 
 ### Export
