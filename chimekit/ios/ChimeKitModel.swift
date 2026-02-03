@@ -74,6 +74,12 @@ final class ChimeKitModel: ObservableObject {
         filename = filename.sanitizedForTesla
     }
     
+    // MARK: - Playback
+    
+    func playTrimmedPreview(using player: AudioPlayerManager) {
+        player.playTrimmedSection(start: trimStart, end: trimEnd, duration: audioDuration)
+    }
+    
     // MARK: - Export
     
     func export() async throws {

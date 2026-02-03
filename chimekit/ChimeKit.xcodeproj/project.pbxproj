@@ -14,11 +14,13 @@
 		264C35C9FF088EADC71E10F6 /* LoudnessPreset.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2F01B86633A647F99F82DD /* LoudnessPreset.swift */; };
 		299D4A707FA4361F477AE0E2 /* TeslaGuideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44124BDC037B846A60EC72A5 /* TeslaGuideView.swift */; };
 		3A3C71F50D9DD7FBD0D82D18 /* PrimaryButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD89E89E31F7AF12253B976C /* PrimaryButton.swift */; };
+		41F380956148050245A69376 /* AudioPlayerManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E0A18540AADF0FE67B34FED /* AudioPlayerManager.swift */; };
 		65F90A89AF20F43060EEB877 /* ImporterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53D795BB32BAC2AD95237FF4 /* ImporterView.swift */; };
 		695AB5D00D9C8636E3EC0DB7 /* AudioEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EC836AE85246C7D61055F16 /* AudioEngine.swift */; };
 		9968238C3A6F306769BE8099 /* WaveformView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2886188A94662FD82C78088 /* WaveformView.swift */; };
 		B0AFD567E093E4A953E906D9 /* SpaceXTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E287F3442AEF1A77373B898 /* SpaceXTheme.swift */; };
 		B6E9A4392F467FC40430DC77 /* ChimeKitModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 808FB1D90C670B5B2AC8FBA7 /* ChimeKitModel.swift */; };
+		D072C697C75882150E4D2D56 /* WaveformTrimView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB424D1F01A981A5767D9CDD /* WaveformTrimView.swift */; };
 		FFDC9C9295FEACBBD944AB8B /* USBWizardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6C679EAB706FAD21DB86D65 /* USBWizardView.swift */; };
 /* End PBXBuildFile section */
 
@@ -29,7 +31,9 @@
 		53D795BB32BAC2AD95237FF4 /* ImporterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImporterView.swift; sourceTree = "<group>"; };
 		6C7DE54CACD07323B6524D6A /* ChimeKitApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChimeKitApp.swift; sourceTree = "<group>"; };
 		808FB1D90C670B5B2AC8FBA7 /* ChimeKitModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChimeKitModel.swift; sourceTree = "<group>"; };
+		9E0A18540AADF0FE67B34FED /* AudioPlayerManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioPlayerManager.swift; sourceTree = "<group>"; };
 		9E287F3442AEF1A77373B898 /* SpaceXTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpaceXTheme.swift; sourceTree = "<group>"; };
+		BB424D1F01A981A5767D9CDD /* WaveformTrimView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaveformTrimView.swift; sourceTree = "<group>"; };
 		BD89E89E31F7AF12253B976C /* PrimaryButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrimaryButton.swift; sourceTree = "<group>"; };
 		C6C679EAB706FAD21DB86D65 /* USBWizardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = USBWizardView.swift; sourceTree = "<group>"; };
 		D4FF0F3043718ED6701E17DE /* FilenameValidator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilenameValidator.swift; sourceTree = "<group>"; };
@@ -45,6 +49,7 @@
 			isa = PBXGroup;
 			children = (
 				0EC836AE85246C7D61055F16 /* AudioEngine.swift */,
+				9E0A18540AADF0FE67B34FED /* AudioPlayerManager.swift */,
 				6C7DE54CACD07323B6524D6A /* ChimeKitApp.swift */,
 				808FB1D90C670B5B2AC8FBA7 /* ChimeKitModel.swift */,
 				0D1F0B8D7992D6C02AB001BE /* EditorView.swift */,
@@ -57,6 +62,7 @@
 				9E287F3442AEF1A77373B898 /* SpaceXTheme.swift */,
 				44124BDC037B846A60EC72A5 /* TeslaGuideView.swift */,
 				C6C679EAB706FAD21DB86D65 /* USBWizardView.swift */,
+				BB424D1F01A981A5767D9CDD /* WaveformTrimView.swift */,
 				E2886188A94662FD82C78088 /* WaveformView.swift */,
 			);
 			path = ios;
@@ -132,6 +138,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				695AB5D00D9C8636E3EC0DB7 /* AudioEngine.swift in Sources */,
+				41F380956148050245A69376 /* AudioPlayerManager.swift in Sources */,
 				20F95080A3731749214CBAEA /* ChimeKitApp.swift in Sources */,
 				B6E9A4392F467FC40430DC77 /* ChimeKitModel.swift in Sources */,
 				16BA0CD86660839C13539CD6 /* EditorView.swift in Sources */,
@@ -143,6 +150,7 @@
 				B0AFD567E093E4A953E906D9 /* SpaceXTheme.swift in Sources */,
 				299D4A707FA4361F477AE0E2 /* TeslaGuideView.swift in Sources */,
 				FFDC9C9295FEACBBD944AB8B /* USBWizardView.swift in Sources */,
+				D072C697C75882150E4D2D56 /* WaveformTrimView.swift in Sources */,
 				9968238C3A6F306769BE8099 /* WaveformView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
